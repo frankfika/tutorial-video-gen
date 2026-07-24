@@ -1,225 +1,268 @@
 # Tutorial Video Generator
 
-A comprehensive skill for automatically generating professional tutorial videos from documentation and code.
+**AI-powered tutorial video generator** - Automatically create professional tutorial videos from documentation and code.
 
-## Quick Start
+## ✨ Features
 
-```bash
-# Generate a quickstart tutorial for CSGLite
-/tutorial-video-gen quickstart --repo ~/csglite
+- 🤖 **Fully Automated** - AI reads docs, plans tutorial, records operations, generates narration
+- 🎬 **Professional Quality** - 1080p videos with synchronized voiceover, highlights, and transitions
+- 🆓 **Completely Free** - Uses local models (CSGLite) + free TTS (Edge TTS) - NO API keys required
+- 🌍 **Multilingual** - Chinese and English narration support
+- 🎯 **Multiple Scenarios** - Quickstart, Feature Tour, Developer Integration guides
+- 🔒 **Privacy-First** - All processing can happen locally
 
-# Generate a feature tour
-/tutorial-video-gen feature-tour --url http://localhost:11435 --duration 6
+## 🚀 Quick Start (Fully Local - No API Keys)
 
-# Generate developer integration guide
-/tutorial-video-gen developer --repo ~/csglite --focus "REST API"
-```
+### Prerequisites
 
-## Setup
+1. **CSGLite** - Running locally
+   ```bash
+   csghub-lite serve
+   ```
 
-### 1. Install Dependencies
+2. **Basic Dependencies**
+   ```bash
+   # Already included in Claude Code:
+   # - FFmpeg ✓
+   # - Playwright ✓
+   ```
 
-```bash
-cd ~/.claude/skills/tutorial-video-gen
-python utils/setup.py
-```
-
-This installs:
-- Python packages (openai, playwright, azure-cognitiveservices-speech)
-- Playwright browsers
-- Checks for system dependencies (ffmpeg, asciinema)
-
-### 2. Configure API Keys
+### Installation
 
 ```bash
-cp .env.template .env
-# Edit .env and add your API keys
+# Clone the repository
+git clone https://github.com/frankfika/tutorial-video-gen.git
+cd tutorial-video-gen
+
+# Run setup (installs Edge TTS in virtual environment)
+./install.sh
 ```
 
-Required:
-- `OPENAI_API_KEY` - For TTS (or use alternatives)
-
-Optional:
-- `ELEVENLABS_API_KEY` - For higher quality TTS
-- `AZURE_SPEECH_KEY` - For Azure TTS
-
-### 3. System Dependencies
-
-**macOS:**
-```bash
-brew install ffmpeg asciinema
-cargo install agg  # or download binary
-```
-
-**Linux:**
-```bash
-sudo apt install ffmpeg asciinema
-# Install agg from GitHub releases
-```
-
-## Scenarios
-
-### 1. Quickstart (2-3 min)
-Perfect for first-time users:
-- Installation steps
-- Basic configuration
-- First complete example
+### Generate Your First Video
 
 ```bash
-/tutorial-video-gen quickstart --repo ~/my-app --docs ~/my-app/README.md
+# Activate the environment
+source venv/bin/activate
+
+# Generate a quickstart tutorial
+/tutorial-video-gen quickstart --repo ~/your-project --lang zh
 ```
 
-### 2. Feature Tour (5-8 min)
-Comprehensive overview:
-- All main features
-- UI navigation
-- Common workflows
+**That's it!** Your video will be ready in ~6-10 minutes.
+
+## 📹 What Gets Generated
+
+Each video includes:
+- ✅ Professional title card
+- ✅ Step-by-step demonstrations (6-8 steps)
+- ✅ Natural narration (Chinese/English)
+- ✅ Visual highlights on clicks
+- ✅ Smooth transitions
+- ✅ Resource links and outro
+- ✅ 1920x1080 Full HD, ~40-50MB
+
+### Example Output Structure
+```
+0:00 - 0:05   Title: "Project Name - Quick Start"
+0:05 - 0:20   Installation steps
+0:20 - 0:50   First run demonstration
+0:50 - 1:10   Basic interaction
+1:10 - 1:35   UI overview
+1:35 - 2:10   Common workflows
+2:10 - 2:20   Next steps & resources
+```
+
+## 🎯 Supported Scenarios
+
+### 1. Quickstart Tutorial (2-3 minutes)
+Perfect for new users - installation, configuration, first example
+```bash
+/tutorial-video-gen quickstart --repo ~/my-app
+```
+
+### 2. Feature Tour (5-8 minutes)
+Comprehensive overview of all main features
+```bash
+/tutorial-video-gen feature-tour --url http://localhost:3000
+```
+
+### 3. Developer Integration (5-10 minutes)
+API documentation and code examples for developers
+```bash
+/tutorial-video-gen developer --repo ~/my-sdk --focus "REST API"
+```
+
+## ⚙️ Configuration Modes
+
+### Mode 1: Fully Local (Recommended)
+**NO API keys needed!**
 
 ```bash
-/tutorial-video-gen feature-tour --url http://localhost:3000 --duration 6
+# .env configuration
+MODE=local
+CSGLITE_URL=http://localhost:11435
+CSGLITE_MODEL=Qwen/Qwen2.5-7B-Instruct
+TTS_PROVIDER=edge-tts
 ```
 
-### 3. Developer Guide (5-10 min)
-Technical integration:
-- API documentation
-- Code examples
-- Integration patterns
+**Pros:**
+- ✅ Completely free
+- ✅ Full privacy (no data leaves your machine)
+- ✅ Unlimited usage
+- ✅ No API quotas
+
+**Requirements:**
+- CSGLite running locally with 7B+ model
+- Edge TTS installed (`pip install edge-tts`)
+
+### Mode 2: Hybrid
+Mix local and cloud for best balance
 
 ```bash
-/tutorial-video-gen developer --api-docs ./docs/api --focus "Authentication"
+# Option A: Local LLM + Cloud TTS
+MODE=hybrid
+CSGLITE_URL=http://localhost:11435
+OPENAI_API_KEY=sk-...
+TTS_PROVIDER=openai
+
+# Option B: Cloud LLM + Local TTS
+DEEPSEEK_API_KEY=sk-...
+TTS_PROVIDER=edge-tts
 ```
 
-### 4. Troubleshooting (3-5 min)
-Problem-solving guide:
-- Common errors
-- Solutions
-- Best practices
+### Mode 3: Cloud
+Highest quality, requires API keys
 
 ```bash
-/tutorial-video-gen troubleshooting --focus "installation issues"
+MODE=cloud
+OPENAI_API_KEY=sk-...
+TTS_PROVIDER=openai
 ```
 
-### 5. Comparison (2-4 min)
-Before/after demonstration:
-- Problem statement
-- Solution with tool
-- Results
+**Cost:** ~$0.15-$0.35 per video
+
+See [CONFIG_GUIDE.md](./CONFIG_GUIDE.md) for detailed configuration options.
+
+## 🛠 How It Works
+
+### 5-Phase Workflow
+
+```
+1. Analyze (30s-1min)
+   ├─ AI reads README and code
+   ├─ Extracts features and workflows
+   └─ Understands project structure
+
+2. Plan (1-2min)
+   ├─ Generates detailed tutorial script
+   ├─ Plans 6-8 demonstration steps
+   └─ Writes narration for each step
+
+3. Record (2-3min)
+   ├─ Playwright executes browser operations
+   ├─ asciinema records terminal commands
+   └─ Adds visual highlights
+
+4. Narrate (1-2min)
+   ├─ AI polishes narration text
+   └─ TTS converts to speech
+
+5. Compose (1-2min)
+   ├─ FFmpeg combines all clips
+   ├─ Overlays audio and effects
+   └─ Exports final MP4
+
+Total: ~6-10 minutes
+```
+
+## 📚 Documentation
+
+- [Quick Start Guide](./QUICKSTART.md) - Get started in 5 minutes
+- [Configuration Guide](./CONFIG_GUIDE.md) - Local vs Cloud setup
+- [Implementation Summary](./IMPLEMENTATION_SUMMARY.md) - Technical details
+
+## 🧪 Testing
 
 ```bash
-/tutorial-video-gen comparison --theme "productivity improvement"
+# Test all dependencies
+python3 test.py
+
+# Test local LLM connection
+python3 utils/llm_provider.py
+
+# Test TTS providers
+python3 utils/local_tts.py
 ```
 
-## Options
+## 📖 Examples
 
-### Common Options
-- `--repo <path>` - Project repository path (default: current directory)
-- `--docs <path>` - Documentation path (default: README.md)
-- `--output <path>` - Output video path (default: auto-generated)
-- `--lang <code>` - Language: zh (Chinese), en (English)
-- `--voice <provider>` - TTS provider: openai, elevenlabs, azure
-
-### Scenario-Specific
-- `--url <url>` - Web application URL (for feature-tour)
-- `--duration <minutes>` - Target duration (for feature-tour)
-- `--focus <topic>` - Focus on specific feature/topic
-- `--api-docs <path>` - API documentation path (for developer)
-
-## Examples
-
-### CSGLite Quickstart Tutorial
+### Generate CSGLite Tutorial
 ```bash
 /tutorial-video-gen quickstart \
   --repo ~/csglite \
-  --docs ~/csglite/README.md \
   --lang zh \
-  --output ~/Videos/csglite-quickstart.mp4
+  --output csglite-quickstart.mp4
 ```
 
-### Web App Feature Tour
+### Generate Web App Tour
 ```bash
 /tutorial-video-gen feature-tour \
-  --url http://localhost:11435 \
-  --repo ~/csglite \
-  --duration 5 \
-  --lang zh
+  --url http://localhost:3000 \
+  --duration 6 \
+  --lang en
 ```
 
-### API Integration Guide
+### Generate API Integration Guide
 ```bash
 /tutorial-video-gen developer \
   --repo ~/my-sdk \
   --api-docs ~/my-sdk/docs/api \
-  --focus "REST API" \
-  --lang en
+  --focus "Authentication"
 ```
 
-## How It Works
+## 🎨 Customization
 
-### Phase 1: Analysis
-- AI reads documentation and code
-- Extracts features, workflows, API endpoints
-- Understands project structure
+### Change Narration Style
+Edit `templates/narration-styles.json`:
+- `casual` - Friendly, conversational
+- `formal` - Professional, structured
+- `technical` - Expert-level terminology
+- `beginner` - Encouraging, slow-paced
 
-### Phase 2: Planning
-- Generates step-by-step script
-- Prioritizes important features
-- Calculates timing and pacing
+### Change Video Quality
+```bash
+# Higher quality (larger file)
+VIDEO_QUALITY=18 /tutorial-video-gen quickstart
 
-### Phase 3: Recording
-- Uses Playwright for browser automation
-- Records terminal sessions with asciinema
-- Captures real application usage
-- Adds visual highlights (click circles, hovers)
+# Lower quality (smaller file)
+VIDEO_QUALITY=28 /tutorial-video-gen quickstart
+```
 
-### Phase 4: Narration
-- AI generates natural explanations
-- Converts to speech with TTS
-- Synchronizes with video timing
-- Adds proper pacing and transitions
+### Change Voice
+```bash
+# For Chinese
+TTS_VOICE_ZH=zh-CN-YunxiNeural  # Male
+TTS_VOICE_ZH=zh-CN-XiaoxiaoNeural  # Female (default)
 
-### Phase 5: Composition
-- FFmpeg combines all elements
-- Adds title cards and transitions
-- Burns in subtitles (optional)
-- Creates chapter markers
-- Exports high-quality MP4
+# For English
+TTS_VOICE_EN=en-US-GuyNeural  # Male
+TTS_VOICE_EN=en-US-JennyNeural  # Female (default)
+```
 
-## Output
+## 🔧 Troubleshooting
 
-Each video includes:
-- **Title card** - Professional intro with project name
-- **Synchronized narration** - Natural voice explaining each step
-- **Visual highlights** - Red circles showing clicks, hovers
-- **Subtitles** - Optional text overlay
-- **Chapter markers** - For easy navigation
-- **High quality** - 1080p, H.264, 30fps
+### "CSGLite not running"
+```bash
+csghub-lite serve
+```
 
-## Customization
+### "Edge TTS not found"
+```bash
+source venv/bin/activate
+pip install edge-tts
+```
 
-### Narration Style
-Edit `templates/narration-styles.json` to customize:
-- Tone (formal, casual, technical, beginner)
-- Pace (slow, moderate, fast)
-- Vocabulary (simple, technical)
-- Pronouns and phrasing
-
-### Video Settings
-Modify workflow scripts to change:
-- Resolution (default 1920x1080)
-- Frame rate (default 30fps)
-- Bitrate and quality
-- Transition effects
-- Highlight colors
-
-### TTS Voices
-Configure in .env or per-command:
-- OpenAI: alloy, echo, fable, onyx, nova, shimmer
-- ElevenLabs: Custom voice IDs
-- Azure: Neural voices per language
-
-## Troubleshooting
-
-### FFmpeg not found
+### "FFmpeg not found"
 ```bash
 # macOS
 brew install ffmpeg
@@ -228,54 +271,69 @@ brew install ffmpeg
 sudo apt install ffmpeg
 ```
 
-### Playwright errors
+### "Playwright browser not installed"
 ```bash
-python -m playwright install chromium
+python3 -m playwright install chromium
 ```
 
-### TTS API errors
-- Check API key in .env
-- Verify account has credits
-- Try alternative provider
+## 💡 Pro Tips
 
-### Video quality issues
-- Increase resolution in workflow script
-- Adjust CRF value (lower = higher quality)
-- Use slower preset for better compression
+1. **Use 7B+ models** for best results with local LLM
+2. **Edge TTS is free** and nearly matches Azure Speech quality
+3. **Batch generate** tutorials without API limits using local mode
+4. **Start with quickstart** scenario to verify setup
+5. **Keep README updated** for better AI analysis
 
-## Architecture
+## 🌟 Why This Project?
 
-```
-tutorial-video-gen/
-├── skill.md                    # This file
-├── workflows/
-│   ├── quickstart-tutorial.js  # Quickstart scenario
-│   ├── feature-tour-tutorial.js # Feature tour scenario
-│   └── developer-tutorial.js   # Developer guide scenario
-├── utils/
-│   ├── video_utils.py          # FFmpeg, TTS helpers
-│   ├── recording_utils.py      # Playwright, asciinema helpers
-│   └── setup.py                # Dependency installation
-├── templates/
-│   └── narration-styles.json   # Narration style presets
-└── .env.template               # Environment variables template
-```
+- 📹 **Save Time** - Generate tutorials automatically instead of manual recording
+- 🔄 **Stay Updated** - Regenerate tutorials when code changes
+- 🌍 **Reach More Users** - Easy to create multilingual versions
+- 💰 **Zero Cost** - Completely free when using local mode
+- 🔒 **Privacy** - Your code never leaves your machine (local mode)
 
-## Roadmap
+## 📊 Provider Comparison
 
-- [ ] More scenarios (comparison, troubleshooting)
-- [ ] Custom branding (logos, colors)
-- [ ] Multi-language support (auto-translate)
-- [ ] Interactive chapter selection
-- [ ] Automated YouTube upload
-- [ ] Voice cloning integration
-- [ ] Real-time preview during generation
+| Provider | Cost | Quality | Privacy | Installation |
+|----------|------|---------|---------|--------------|
+| **CSGLite + Edge TTS** | Free | Very Good | ✅ Local | Easy |
+| **DeepSeek + Edge TTS** | $0.14/video | Very Good | ⚠️ Cloud LLM | Easy |
+| **OpenAI (both)** | $0.35/video | Best | ⚠️ Cloud | Easy |
 
-## Credits
+## 🤝 Contributing
+
+Contributions welcome! Areas for improvement:
+
+- [ ] Add more tutorial scenarios
+- [ ] Improve code highlighting
+- [ ] Add subtitle generation
+- [ ] Support more languages
+- [ ] Custom branding options
+- [ ] YouTube auto-upload
+- [ ] Interactive video player
+
+## 📄 License
+
+MIT License - see [LICENSE](./LICENSE)
+
+## 🙏 Acknowledgments
 
 Built with:
-- [Playwright](https://playwright.dev) - Browser automation
-- [FFmpeg](https://ffmpeg.org) - Video processing
-- [OpenAI TTS](https://platform.openai.com/docs/guides/text-to-speech) - Text-to-speech
-- [asciinema](https://asciinema.org) - Terminal recording
-- [agg](https://github.com/asciinema/agg) - Terminal to video conversion
+- **Claude Code** - AI orchestration and workflow
+- **Playwright** - Browser automation
+- **FFmpeg** - Video processing
+- **Edge TTS** - Free text-to-speech
+- **CSGLite** - Local LLM inference
+
+## 🔗 Links
+
+- [GitHub Repository](https://github.com/frankfika/tutorial-video-gen)
+- [CSGLite Project](https://github.com/OpenCSGs/csglite)
+- [Edge TTS](https://github.com/rany2/edge-tts)
+- [Playwright](https://playwright.dev)
+
+---
+
+**Made with ❤️ for the open source community**
+
+*Generate your first tutorial video in under 10 minutes - completely free!*
