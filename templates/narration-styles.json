@@ -1,0 +1,42 @@
+{
+  "formal": {
+    "tone": "professional",
+    "pace": "moderate",
+    "pronouns": "我们将、接下来",
+    "vocabulary": "technical terms in full",
+    "examples": [
+      "现在我们将演示如何安装CSGLite",
+      "接下来，我们配置必要的参数"
+    ]
+  },
+  "casual": {
+    "tone": "friendly",
+    "pace": "natural",
+    "pronouns": "我们、咱们",
+    "vocabulary": "simple explanations",
+    "examples": [
+      "好，咱们先来装一下CSGLite",
+      "接下来很简单，我们就运行这个命令"
+    ]
+  },
+  "technical": {
+    "tone": "expert",
+    "pace": "detailed",
+    "pronouns": "我们、注意",
+    "vocabulary": "precise technical terms",
+    "examples": [
+      "我们通过curl下载安装脚本，注意这里使用了fsSL参数",
+      "观察到模型已成功加载到内存，keep-alive设置为5分钟"
+    ]
+  },
+  "beginner": {
+    "tone": "encouraging",
+    "pace": "slow",
+    "pronouns": "我们一起、让我们",
+    "vocabulary": "explained terms",
+    "examples": [
+      "让我们一起来看看如何使用CSGLite",
+      "不用担心，安装过程很简单，只需要一行命令"
+    ]
+  }
+}

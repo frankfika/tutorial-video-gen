@@ -1,0 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+.env.local
+
+# Video outputs
+*.mp4
+*.avi
+*.mov
+*.webm
+*.cast
+*.gif
+
+# Audio files
+*.mp3
+*.wav
+*.ogg
+
+# Temporary files
+/tmp/
+temp/
+*.tmp
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node modules (if adding any JS dependencies)
+node_modules/
+package-lock.json
+
+# Test outputs
+/output/
+/clips/
+/recordings/
